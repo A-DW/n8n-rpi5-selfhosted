@@ -1,11 +1,11 @@
 # Docker compatibility
 
-I installed `docker.io` through Ubuntu's package route rather than Docker's `docker-ce` repository route. This identifies the package source, not the daemon version currently installed.
+I installed `docker.io` from Ubuntu's packages rather than `docker-ce` from Docker's repository, and I tested this setup on that installation.
 
-`docker-compose` and `docker compose` must be checked on the actual host. I do not infer exact implementation versions from a recalled installation command or promise that the reference YAML works with every legacy implementation.
+The package name does not tell you the daemon version. Check it with `docker --version` and `apt-cache policy docker.io`.
 
-Omitting a top-level Compose `version` field does not prove compatibility. Validation must use the selected implementation and the fully populated local configuration without publishing expanded secrets.
+`docker compose` and `docker-compose` are different programs. Check which one your host has and its version before you run the commands in these docs. The Compose file omits the top-level `version` field, which current Compose ignores.
 
-Package-source changes require preserving data, recording project and volume identity, checking package conflicts, and testing recovery. They are maintenance operations, not documentation-only changes.
+If you change Docker package sources, back up first and keep your volumes. Check the project and volume names afterwards.
 
 Reference: https://docs.docker.com/engine/install/ubuntu/

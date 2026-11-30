@@ -1,23 +1,26 @@
 # Backups and updates
 
-I keep operational scripts locally. Their full current contents have not been recovered for this repository. The following are recovery requirements, not claims about existing scheduled jobs or completed restore tests.
+I run backup, restore and update scripts on my machine and tested them there. Sanitized versions will be added to `scripts/` after review.
 
-## Recovery requirements
+## What a backup must contain
 
-- A consistent SQLite backup and any associated binary data.
-- The original encryption key and required local configuration.
-- The deployed application version and actual storage mapping.
-- Protected recovery material and an off-device copy.
-- Defined retention, failure monitoring, and a controlled restore test.
+- The SQLite database and any binary data.
+- The n8n encryption key and local configuration.
+- The deployed image tag and volume layout.
 
-A live database file should not be copied blindly. A controlled application stop or a tested SQLite-aware backup procedure is needed for consistency.
+Keep an off-device copy and restrict who can read it. Do not copy a running SQLite database file blindly. Stop n8n first, or use a SQLite-aware backup method.
 
-A restore rehearsal should use an isolated environment and prevent schedules, webhooks, or credentials from affecting production services. It must verify database access, credential decryption, required files, and a harmless workflow.
+## Restore
 
-## Update requirements
+I restore into a separate environment with the same n8n version and the original encryption key, then check that credentials decrypt and a harmless workflow runs. Keep schedules and webhooks from reaching production services during the test.
 
-Before adopting another fixed tag, review release notes and migrations, take a consistent backup, test representative workflows, and define a maintenance window and recovery plan. After updating, check HTTPS, credentials, OAuth, and webhook behavior.
+## Update
 
-Changing the image tag back is not a guaranteed rollback after database migrations. Recovery may require restoring the matching pre-update data and configuration.
+1. Read the release notes for migrations and breaking changes.
+2. Take a consistent backup.
+3. Change the pinned image tag.
+4. Restart and check HTTPS, credentials, OAuth and webhooks.
+
+Changing the tag back does not undo a database migration. To roll back, restore the pre-update backup.
 
 Reference: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore

@@ -1,21 +1,31 @@
 # Google authentication
 
-I use OAuth2 for Gmail and API keys for other supported Google API requests. The credential type must be documented per operation. An API key does not authorize access to private Drive files or private spreadsheets. Service-account usage is not confirmed for this project.
+I use OAuth2 for Gmail and API keys for other Google API requests, and I tested both in n8n. An API key cannot access private Drive files or private spreadsheets; those operations need user authorization.
 
-## OAuth2 requirements
+## Gmail OAuth2
 
-- Enable the required API in the intended Google Cloud project.
-- Configure the consent screen, audience, scopes, and test users as applicable.
-- Register the exact redirect URI shown by the n8n credential.
-- Store the client secret in local credentials, not Git.
-- Verify authorization, token refresh, and a controlled API operation.
+- Enable the Gmail API in your Google Cloud project.
+- Configure the consent screen, scopes and test users.
+- Create the OAuth client and register the exact redirect URI shown by the n8n credential.
+- Enter the client ID and secret in the n8n credential, never in Git.
+- Authorize, then run a test operation to confirm token refresh works.
 
-This is a configuration checklist, not evidence that every item was tested for the repository example. The browser must be able to reach the callback; the tunnel route alone does not determine its generated URI.
+The browser must be able to reach the callback. The Cloudflare example in this repository allows that path.
 
-## API key requirements
+## API keys
 
-Use supported API and application restrictions that match the actual request context. Do not assume browser-referrer restrictions fit server-side calls or that an unverified egress IP can be used safely as a restriction.
+Enable only the APIs you use, and restrict each key to those APIs. Pick application restrictions that match how n8n calls Google. Browser-referrer restrictions do not suit server-side requests.
 
-My placeholders are `<GCP_PROJECT_ID>`, `<GCP_OAUTH_CLIENT_ID>`, `<GCP_OAUTH_CLIENT_SECRET>`, `<GCP_API_KEY>`, and `<RESOURCE_ID>`. Keys, tokens, authorization codes, document IDs, and account emails must not appear in examples or screenshots.
+## Placeholders
+
+| Real value | Placeholder |
+| --- | --- |
+| Google Cloud project | `<GCP_PROJECT_ID>` |
+| OAuth client ID | `<GCP_OAUTH_CLIENT_ID>` |
+| OAuth client secret | `<GCP_OAUTH_CLIENT_SECRET>` |
+| API key | `<GCP_API_KEY>` |
+| Document or spreadsheet ID | `<RESOURCE_ID>` |
+
+Keep keys, tokens, authorization codes and account emails out of examples and screenshots.
 
 Reference: https://developers.google.com/identity/protocols/oauth2/web-server

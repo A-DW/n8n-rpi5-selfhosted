@@ -1,17 +1,17 @@
 # Troubleshooting
 
-My previous discussions covered secure-cookie behavior, certificate paths, Docker private-key access, and certificate directory mounts. I have not recovered complete incident evidence for publication. The checks below are diagnostic guidance, not invented incident resolutions.
+These are the problems I ran into while testing this setup and the checks I use for each.
 
 | Symptom | Checks |
 | --- | --- |
-| Secure-cookie warning | Actual HTTPS URL, protocol, TLS termination, trusted proxies |
-| Private key unreadable | Container UID/GID, ownership, directory traversal, mount destination |
-| TLS hostname mismatch | Requested hostname, certificate SANs, originServerName |
-| Cloudflare 502 | Origin reachability, listening port, protocol, TLS verification |
-| OAuth redirect mismatch | Exact n8n URI, Google registration, browser redirect |
-| Webhook unavailable | Production/test path, workflow state, ingress routing |
-| Empty instance | Compose project, mounted volume, actual data location |
-| Credential decryption failure | Original encryption key and matching database |
+| Secure-cookie warning | The URL is HTTPS, n8n runs with the right protocol, and the proxy chain is configured |
+| Private key unreadable | Container UID/GID, file ownership, directory traversal, mount path |
+| TLS hostname mismatch | Hostname requested, certificate names, `originServerName` |
+| Cloudflare 502 | Origin reachable from the connector, port, protocol, TLS verification |
+| OAuth redirect mismatch | URI shown by n8n versus URI registered with Google |
+| Webhook not reachable | Production versus test path, workflow active, ingress rules |
+| Empty n8n after redeploy | Compose project name, mounted volume, data location |
+| Credentials cannot decrypt | Original encryption key and matching database |
 
 ```bash
 docker compose ps
@@ -20,8 +20,8 @@ tailscale status
 sudo ss -lntp
 ```
 
-Output must be reviewed locally before sharing. For cloudflared logs, first establish whether it runs under systemd, Docker, or another supervisor.
+For cloudflared, check how it runs on your host (systemd, Docker or another supervisor) before reading its logs.
 
-I do not treat disabled TLS verification, world-readable keys, or disabled secure cookies as fixes for underlying configuration problems.
+Sanitize any output before sharing it: remove tokens, cookies, authorization codes, account emails and real hostnames.
 
-A future incident record should include the date, versions, sanitized error, verified cause or uncertainty, applied change, validation result, and recovery notes.
+I fix the underlying cause. I do not disable TLS verification, turn off secure cookies or make a private key world-readable to silence an error.

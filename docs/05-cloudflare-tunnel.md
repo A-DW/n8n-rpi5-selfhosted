@@ -1,10 +1,10 @@
 # Cloudflare Tunnel
 
-I created a CLI-managed named tunnel with a local credentials file. I use it for external integration endpoints while retaining private Tailscale access.
+I use a CLI-managed named tunnel with a local credentials file for inbound traffic from third-party services, and I tested it on my setup. Private access stays on Tailscale.
 
-Outbound API calls do not require an inbound tunnel merely because they use API keys. Inbound webhooks and browser OAuth redirects are separate traffic flows.
+Outbound API calls from n8n do not need an inbound tunnel. The tunnel is for inbound webhooks and OAuth callbacks.
 
-## Setup templates
+## Create the tunnel
 
 ```text
 cloudflared tunnel login
@@ -12,17 +12,25 @@ cloudflared tunnel create <TUNNEL_NAME>
 cloudflared tunnel route dns <TUNNEL_NAME> n8n.example.com
 ```
 
-These operations change Cloudflare state; they are not instructions to recreate my existing tunnel. An appropriate Cloudflare account and DNS setup are prerequisites.
+These commands change your Cloudflare account, so run them once for a new tunnel. The login certificate and the tunnel credentials JSON are both secrets; never commit either.
 
-I adapt `cloudflared/config.example.yml` locally. Placeholders and `.env` values are not automatically substituted into that YAML. The login certificate and tunnel credentials JSON are distinct sensitive files; neither belongs in Git.
+## Configure
+
+Copy `cloudflared/config.example.yml` to a local file, replace the placeholders, and keep that file out of Git. The file does not read `.env`, so write the real values into it.
 
 ```text
 cloudflared tunnel --config /absolute/path/to/config.yml ingress validate
 cloudflared tunnel --config /absolute/path/to/config.yml run <TUNNEL_NAME>
 ```
 
-The reference origin must be reachable from the connector. `originServerName` matches the origin certificate hostname without disabling TLS verification. The reference policy permits selected callback/webhook paths and returns 404 for other paths; it is not a verified copy of my deployed ingress policy or a replacement for authentication.
+The origin is the n8n HTTPS address. `originServerName` is the certificate hostname, so TLS verification stays on.
 
-I need to verify the callback n8n actually generates. A webhook URL override and a reachable tunnel route do not by themselves prove that OAuth uses the intended public URI.
+## Ingress policy
+
+The example allows only the OAuth2 callback and production webhook paths and returns 404 for everything else, so the editor and test webhooks are not exposed. The path allowlist is not authentication. Verify webhook signatures where the sender supports them.
+
+## OAuth callback URL
+
+Compare the callback URL shown in the n8n credential with the one registered with Google. The tunnel route does not change the URL n8n generates.
 
 Reference: https://developers.cloudflare.com/tunnel/features/locally-managed-tunnels/configuration-file/

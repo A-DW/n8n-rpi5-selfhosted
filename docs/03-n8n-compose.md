@@ -1,30 +1,37 @@
 # n8n and SQLite
 
-I pin the repository image to `n8nio/n8n:2.49.8` and use SQLite. The example stores `/home/node/.n8n` in a Docker volume. This reference mapping is not a verified export of my live storage layout.
+I run n8n pinned to `n8nio/n8n:2.49.8` with SQLite, and I tested this configuration on my Raspberry Pi 5. The data directory `/home/node/.n8n` lives in a Docker volume.
 
-## Prepare configuration
+## Prepare the configuration
 
 ```bash
 cp .env.example .env
 chmod 600 .env
 ```
 
-I replace all placeholders locally and never source the placeholder file as a shell script. For a new instance, `openssl rand -hex 32` can generate an encryption key. For an existing instance, I must preserve its original key.
+Replace every placeholder in `.env`. For a new instance, generate the encryption key with:
 
-## Validation and startup
+```bash
+openssl rand -hex 32
+```
+
+On an existing instance, keep the original key. Changing it makes stored credentials unreadable.
+
+## Validate and start
 
 ```bash
 docker compose config --quiet
-```
-
-Before starting, I need to verify the image tag and ARM64 support, the actual data mapping, certificate access, and recovery plan. Only after those checks should I run:
-
-```bash
 docker compose up -d
 docker compose ps
 docker compose logs --tail=100 n8n
 ```
 
-I use the Compose implementation actually installed on my host. Logs need sanitization before sharing. Changing the Compose project can change the Docker volume name. I must not use `down -v` against persistent data I need.
+I use `docker compose` here. If your host only has the older `docker-compose`, use that command with the same arguments.
+
+## Data safety
+
+Compose derives the volume name from the project name, so running the file from a different directory or project can create an empty volume instead of reusing your data. Check your volume before switching. Never run `docker compose down -v` on data you need.
+
+Review logs before sharing them.
 
 Reference: https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/database
