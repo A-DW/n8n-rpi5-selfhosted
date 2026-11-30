@@ -1,26 +1,45 @@
 # Backups and updates
 
-I run backup, restore and update scripts on my machine and tested them there. Sanitized versions will be added to `scripts/` after review.
+I run these scripts on my machine and tested them there. They are in [`scripts/`](../scripts/README.md).
 
-## What a backup must contain
+## Backup
 
-- The SQLite database and any binary data.
-- The n8n encryption key and local configuration.
-- The deployed image tag and volume layout.
+[`scripts/backup.sh`](../scripts/backup.sh) archives the n8n data directory to a dated file in the home directory and lists existing backups:
 
-Keep an off-device copy and restrict who can read it. Do not copy a running SQLite database file blindly. Stop n8n first, or use a SQLite-aware backup method.
+```bash
+tar -czf ~/n8n-backup-$(date +%Y%m%d).tar.gz ~/n8n/n8n-data/
+ls -lh ~/n8n-backup-*.tar.gz
+```
+
+A backup must contain the SQLite database and any binary data, the n8n encryption key, and your local configuration. The data directory holds all of these. Keep an off-device copy and restrict who can read it. The archive is taken while n8n may be running, so for a fully consistent copy stop the container first.
 
 ## Restore
 
-I restore into a separate environment with the same n8n version and the original encryption key, then check that credentials decrypt and a harmless workflow runs. Keep schedules and webhooks from reaching production services during the test.
+To restore, stop n8n, extract the archive so the data directory is back in place with the original encryption key, and start n8n again. I check that credentials decrypt and a harmless workflow runs. I have not published a restore script.
 
 ## Update
 
+[`scripts/update.sh`](../scripts/update.sh) updates n8n to the pinned version you pass in `N8N_VERSION`:
+
+```bash
+N8N_VERSION=2.49.8 ./update.sh
+```
+
+Before updating:
+
 1. Read the release notes for migrations and breaking changes.
-2. Take a consistent backup.
-3. Change the pinned image tag.
-4. Restart and check HTTPS, credentials, OAuth and webhooks.
+2. Take a backup with `backup.sh`.
+3. Update the tag in `docker-compose.yml` to match `N8N_VERSION`.
+4. Run the script, then check HTTPS, credentials, OAuth and webhooks.
 
 Changing the tag back does not undo a database migration. To roll back, restore the pre-update backup.
+
+## Logs
+
+```bash
+docker logs --tail 50 n8n
+docker logs -f n8n
+docker logs --timestamps n8n
+```
 
 Reference: https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/backup-and-restore
