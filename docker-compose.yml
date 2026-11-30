@@ -1,0 +1,28 @@
+# Sanitized reference only. Validate against the actual deployment before use.
+services:
+  n8n:
+    image: n8nio/n8n:2.49.8
+    restart: unless-stopped
+    ports:
+      - "${N8N_BIND_ADDRESS:?Set an explicit bind address}:${N8N_HTTPS_PORT:-5678}:5678"
+    environment:
+      DB_TYPE: sqlite
+      N8N_HOST: ${N8N_HOST:?Set the certificate hostname}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: https
+      N8N_EDITOR_BASE_URL: ${N8N_EDITOR_BASE_URL:?Set the private editor URL}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:?Set the public webhook URL}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Preserve the existing key or generate one for a new instance}
+      N8N_SSL_CERT: /etc/n8n/certs/${N8N_CERT_FILE:?Set certificate filename}
+      N8N_SSL_KEY: /etc/n8n/certs/${N8N_KEY_FILE:?Set key filename}
+      N8N_SECURE_COOKIE: "true"
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_PROXY_HOPS: ${N8N_PROXY_HOPS:?Verify the proxy chain}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-Europe/Madrid}
+      TZ: ${TZ:-Europe/Madrid}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ${N8N_CERTS_DIR:?Set restricted certificate directory}:/etc/n8n/certs:ro
+
+volumes:
+  n8n_data:

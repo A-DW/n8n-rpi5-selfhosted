@@ -1,0 +1,17 @@
+# CLI-managed named tunnel. This is a reference, not a deployed configuration.
+# Run cloudflared on the host or adapt origin routing for its actual location.
+tunnel: <TUNNEL_UUID>
+credentials-file: /absolute/path/to/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: n8n.example.com
+    path: ^/rest/oauth2-credential/callback$
+    service: https://<HOST_TAILSCALE_IPV4>:5678
+    originRequest:
+      originServerName: <HOSTNAME>.<TAILNET_NAME>.ts.net
+  - hostname: n8n.example.com
+    path: ^/webhook/.*$
+    service: https://<HOST_TAILSCALE_IPV4>:5678
+    originRequest:
+      originServerName: <HOSTNAME>.<TAILNET_NAME>.ts.net
+  - service: http_status:404
