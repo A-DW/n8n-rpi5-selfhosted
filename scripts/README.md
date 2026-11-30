@@ -1,9 +1,9 @@
 # Operational scripts
 
-I keep project scripts locally. Their complete current contents have not yet been recovered for this repository. No executable script is included here, and I do not substitute a reconstruction while presenting it as an original.
+My backup, restore, and update scripts run on my machine. They are not published here yet: I am reviewing them for identifying values (domains, usernames, addresses, paths, resource IDs, and secrets) before adding sanitized versions.
 
-`backup.sh`, `restore.sh`, and `update.sh` are proposed repository filenames, not verified local filenames.
+Planned filenames are `backup.sh`, `restore.sh`, and `update.sh`.
 
-Before inclusion, each script needs review for secrets, identifying values, storage assumptions, database consistency, permissions, quoting, failure handling, destructive operations, and logging. Scheduled jobs need separate review. Validation status and privilege requirements must be documented explicitly.
+Before a script is added, I check it for secrets, storage assumptions, database consistency, permissions, quoting, failure handling, destructive operations, and logging. Scheduled jobs are reviewed separately.
 
 See [backup and update requirements](../docs/07-backups-and-updates.md).

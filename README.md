@@ -6,9 +6,9 @@ I keep this repository in English to document my setup and make a sanitized refe
 
 ## Status and scope
 
-This repository contains a reference configuration, not a copy of my live environment. The example deployment has not yet been validated against my current machine. No real credentials, domains, tailnet identifiers, databases, or certificates belong here.
+I have tested this setup on my own Raspberry Pi 5. This repository is a sanitized version of it: real credentials, domains, tailnet identifiers, databases, and certificates are replaced with placeholders and never committed. Adapt the placeholders to your environment and validate each step locally.
 
-My backup, restore, and update scripts currently live on my machine. I will only add reviewed, sanitized versions; this initial commit does not claim to include them.
+My backup, restore, and update scripts run on my machine. I will add sanitized versions once they have been reviewed for identifying values.
 
 ## Architecture
 
@@ -34,23 +34,23 @@ n8n terminates origin HTTPS using a certificate for my Tailscale hostname. I use
 
 ## Repository
 
-- `docker-compose.yml`: reference n8n service, not a migration script
+- `docker-compose.yml`: n8n service definition
 - `.env.example`: sanitized configuration placeholders
 - `cloudflared/config.example.yml`: restrictive callback/webhook ingress example
-- `docs/deployment-notes.md`: setup boundaries, verification, and publication checklist
+- `docs/`: setup chapters and deployment notes
 - `LICENSE`: MIT license for my original repository content, not n8n itself
 
 ## Before running
 
 Read [the deployment notes](docs/deployment-notes.md). Copy `.env.example` to `.env` and replace every placeholder locally. Do not run this against an existing deployment until its data volume and encryption key have been identified and backed up.
 
-The reference Compose file requires a compatible Compose implementation. Validate it locally with `docker compose config --quiet`, or the corresponding command for your installed implementation, before starting anything. Do not publish expanded configuration output: it may contain secrets.
+Validate the Compose file locally with `docker compose config --quiet`, or the corresponding command for your installed implementation, before starting anything. Do not publish expanded configuration output: it may contain secrets.
 
 ## Security boundaries
 
 I bind the published port to an explicitly configured host address, rather than every interface. Certificate mounts are read-only. I do not disable origin certificate verification in the Cloudflare example.
 
-The tunnel example permits selected callback and production-webhook paths and rejects other paths. It is not a substitute for application authentication, webhook verification, tailnet policy, or local firewall rules. Third-party callback behavior must be tested before relying on this routing policy.
+The tunnel example permits selected callback and production-webhook paths and rejects other paths. It is not a substitute for application authentication, webhook verification, tailnet policy, or local firewall rules.
 
 ## License
 

@@ -16,6 +16,8 @@ I document my Raspberry Pi n8n project in English and keep identifying values ou
 
 ## Status
 
-I distinguish confirmed project choices from reference configuration and operational requirements. These chapters do not certify that the example files have been tested on my machine. My current live scripts have not been recovered in full for inclusion here.
+I have tested this setup on my own Raspberry Pi 5. The files in this repository are sanitized: real domains, hostnames, addresses, identifiers, and credentials are replaced with placeholders, so they must be adapted before use. Your environment may differ from mine, so validate each step locally.
+
+My local backup, restore, and update scripts are in use on my machine. I will publish sanitized versions in `scripts/` once they have been reviewed for identifying values.
 
 See also [deployment boundaries](deployment-notes.md), [script status](../scripts/README.md), [workflow examples](../workflows/examples/README.md), and [security](../SECURITY.md).
