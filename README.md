@@ -44,7 +44,7 @@ n8n terminates origin HTTPS using a certificate for my Tailscale hostname. I use
 
 Read [the deployment notes](docs/deployment-notes.md). Copy `.env.example` to `.env` and replace every placeholder locally. Do not run this against an existing deployment until its data volume and encryption key have been identified and backed up.
 
-Validate the Compose file locally with `docker compose config --quiet`, or the corresponding command for your installed implementation, before starting anything. Do not publish expanded configuration output: it may contain secrets.
+Validate the Compose file locally with `docker compose config --quiet` before starting anything. Do not publish expanded configuration output: it may contain secrets.
 
 ## Security boundaries
 

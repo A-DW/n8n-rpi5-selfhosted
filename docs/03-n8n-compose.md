@@ -26,7 +26,7 @@ docker compose ps
 docker compose logs --tail=100 n8n
 ```
 
-I use `docker compose` here. If your host only has the older `docker-compose`, use that command with the same arguments.
+I use `docker compose` (the Compose v2 plugin from the `docker-compose-v2` package) throughout this repository.
 
 ## Data safety
 

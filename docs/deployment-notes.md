@@ -2,18 +2,17 @@
 
 ## My installation history
 
-I installed Docker using Ubuntu packages, rather than adding Docker's upstream package repository. The command I used is `sudo apt install docker.io docker-compose -y`.
+I installed Docker using Ubuntu packages, rather than adding Docker's upstream package repository. The command I used is `sudo apt install docker.io docker-compose-v2 -y`.
 
 To document exact versions, I check locally:
 
 ```bash
 docker --version
 docker compose version
-docker-compose --version
-apt-cache policy docker.io docker-compose docker-compose-v2
+apt-cache policy docker.io docker-compose-v2
 ```
 
-Some of these commands may not exist on a given machine. The package name alone does not establish which Compose generation is installed, so check the actual results on your host.
+`docker compose version` should report Compose v2.
 
 ## Version and data safety
 

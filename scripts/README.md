@@ -1,6 +1,6 @@
 # Operational scripts
 
-These are the scripts I run on my machine, with identifying values replaced by placeholders. They expect the project in `~/n8n` and use `docker-compose`, matching my installation.
+These are the scripts I run on my machine, with identifying values replaced by placeholders. They expect the project in `~/n8n` and use `docker compose` (the Compose v2 plugin), matching my installation.
 
 | Script | Purpose |
 | --- | --- |

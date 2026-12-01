@@ -4,7 +4,7 @@ I installed Docker on my Raspberry Pi 5 from Ubuntu's own packages and tested ev
 
 ```bash
 sudo apt update
-sudo apt install docker.io docker-compose -y
+sudo apt install docker.io docker-compose-v2 -y
 ```
 
 ## Verify
@@ -12,12 +12,11 @@ sudo apt install docker.io docker-compose -y
 ```bash
 docker --version
 docker compose version
-docker-compose --version
-apt-cache policy docker.io docker-compose docker-compose-v2
+apt-cache policy docker.io docker-compose-v2
 sudo systemctl status docker --no-pager
 ```
 
-I use these commands to confirm the installed Docker and Compose versions on a host. Which Compose command exists depends on the packages installed, so check the actual output on yours.
+I use these commands to confirm the installed Docker and Compose versions on a host. `docker compose version` should report Compose v2.
 
 ## Permissions
 

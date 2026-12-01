@@ -18,6 +18,6 @@ chmod 644 "$CERT_DIR"/*
 
 # Restart container
 cd ~/n8n
-docker-compose restart n8n
+docker compose restart n8n
 
 echo "Certificates renewed successfully!"
