@@ -18,6 +18,6 @@ I document my Raspberry Pi n8n project in English and keep identifying values ou
 
 I have tested this setup on my own Raspberry Pi 5. The files in this repository are sanitized: real domains, hostnames, addresses, identifiers, and credentials are replaced with placeholders, so they must be adapted before use. Your environment may differ from mine, so validate each step locally.
 
-My local backup, restore, and update scripts are in use on my machine. I will publish sanitized versions in `scripts/` once they have been reviewed for identifying values.
+Sanitized versions of my backup, update, and certificate-renewal scripts are published in `scripts/`. I have not published a restore script.
 
 See also [deployment boundaries](deployment-notes.md), [script status](../scripts/README.md), [workflow examples](../workflows/examples/README.md), and [security](../SECURITY.md).

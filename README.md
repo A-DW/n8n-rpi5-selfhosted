@@ -8,7 +8,7 @@ I keep this repository in English to document my setup and make a sanitized refe
 
 I have tested this setup on my own Raspberry Pi 5. This repository is a sanitized version of it: real credentials, domains, tailnet identifiers, databases, and certificates are replaced with placeholders and never committed. Adapt the placeholders to your environment and validate each step locally.
 
-My backup, restore, and update scripts run on my machine. I will add sanitized versions once they have been reviewed for identifying values.
+Sanitized versions of my backup, update, and certificate-renewal scripts are published in [`scripts/`](scripts/README.md). I have not published a restore script; the restore procedure is described in [backups and updates](docs/07-backups-and-updates.md).
 
 ## Architecture
 
@@ -38,6 +38,8 @@ n8n terminates origin HTTPS using a certificate for my Tailscale hostname. I use
 - `.env.example`: sanitized configuration placeholders
 - `cloudflared/config.example.yml`: restrictive callback/webhook ingress example
 - `docs/`: setup chapters and deployment notes
+- `scripts/`: backup, update, and certificate-renewal scripts
+- `workflows/examples/`: workflow examples
 - `LICENSE`: MIT license for my original repository content, not n8n itself
 
 ## Before running
