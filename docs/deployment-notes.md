@@ -48,7 +48,7 @@ Topics I worked through include HTTPS and secure-cookie behavior, certificate pa
 
 ## Local scripts
 
-My backup, restore, and update scripts run locally. Sanitized versions will be added after review for identifying values.
+Sanitized versions of my backup, update, and certificate-renewal scripts are in [`scripts/`](../scripts/README.md). I have not published a restore script; see [backups and updates](07-backups-and-updates.md) for the restore procedure.
 
 ## Before making the repository public
 
