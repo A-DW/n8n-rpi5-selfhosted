@@ -27,7 +27,7 @@ n8n terminates origin HTTPS using a certificate for my Tailscale hostname. I use
 - Raspberry Pi 5 and Ubuntu Server 24.04
 - Docker installed through Ubuntu packages
 - n8n image pinned to `n8nio/n8n:2.49.8`
-- SQLite stored in a persistent Docker volume
+- SQLite stored in a bind-mounted host directory (`./n8n-data`)
 - Tailscale SSH/private administration and HTTPS certificates
 - CLI-managed Cloudflare Tunnel with a local credentials file
 - Gmail OAuth2 and Google API integrations
