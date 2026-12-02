@@ -10,7 +10,7 @@ These are the problems I ran into while testing this setup and the checks I use 
 | Cloudflare 502 | Origin reachable from the connector, port, protocol, TLS verification |
 | OAuth redirect mismatch | URI shown by n8n versus URI registered with Google |
 | Webhook not reachable | Production versus test path, workflow active, ingress rules |
-| Empty n8n after redeploy | Compose project name, mounted volume, data location |
+| Empty n8n after redeploy | Directory the compose file runs from (`./n8n-data` is relative), mount source in `docker inspect n8n`, data location |
 | Credentials cannot decrypt | Original encryption key and matching database |
 
 ```bash
