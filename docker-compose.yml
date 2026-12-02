@@ -21,8 +21,6 @@ services:
       GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-Europe/Madrid}
       TZ: ${TZ:-Europe/Madrid}
     volumes:
-      - n8n_data:/home/node/.n8n
+      # Bind mount: ./n8n-data is a host directory next to this file (must be writable by UID 1000)
+      - ./n8n-data:/home/node/.n8n
       - ${N8N_CERTS_DIR:?Set restricted certificate directory}:/etc/n8n/certs:ro
-
-volumes:
-  n8n_data:

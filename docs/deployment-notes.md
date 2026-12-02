@@ -18,9 +18,9 @@ apt-cache policy docker.io docker-compose-v2
 
 I run `n8nio/n8n:2.49.8` and pin the tag instead of using `latest`. Before deploying elsewhere, verify that the registry provides the tag and an ARM64 image, review the release notes, and test compatibility with your workflows. Do not replace a working deployment just to match this example.
 
-The named volume in the example is a reference layout. Compose project names affect volume names: using a different project can create an empty volume rather than reuse existing data. Identify your live volume before adapting the file.
+The example stores n8n data in a bind mount, `./n8n-data`, which resolves against the directory containing the compose file. Running the file from a different directory can mount an empty directory instead of your data. The directory must be writable by the container user (UID 1000). Identify your live data directory with `docker inspect` before adapting the file.
 
-For an existing instance, preserve the original encryption key. Back up the SQLite database, any associated runtime data, the encryption key, and required configuration through a consistent backup procedure. Do not copy a live SQLite database blindly or run `docker compose down -v` against data you need.
+For an existing instance, preserve the original encryption key. Back up the SQLite database, any associated runtime data, the encryption key, and required configuration through a consistent backup procedure. Do not copy a live SQLite database blindly, and do not delete or overwrite the data directory you need.
 
 ## HTTPS and certificate handling
 
